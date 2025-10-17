@@ -37,7 +37,7 @@ jobs:
           uvx ruff format --check .
       - name: Mypy Type check
         run: |
-          uvx mypy . --config-file pyproject.toml --show-traceback
+          uv run mypy . --config-file pyproject.toml --show-traceback
       - name: Run tests
         run: |
-          uvx pytest -q
+          uv run pytest -q
