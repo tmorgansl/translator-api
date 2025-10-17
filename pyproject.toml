@@ -7,13 +7,13 @@ name = "fastapi-uv-boilerplate"
 version = "0.1.0"
 description = "Minimal FastAPI app using the uv CLI for dependency management."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.95.0",
   "uvicorn[standard]>=0.18.0",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
   "pytest>=7.0",
   "httpx>=0.24",
