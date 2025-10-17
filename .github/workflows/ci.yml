@@ -29,16 +29,15 @@ jobs:
       - name: Install project dependencies (uv)
         run: |
           uv sync --dev
-      - name: Lint (black check)
+      - name: Ruff Lint check
         run: |
-          uv run black --version || true
-          uv run black --check .
-      - name: isort check
+          uvx ruff check .
+      - name: Ruff Format check
         run: |
-          uv run isort --check-only .
-      - name: flake8
+          uvx ruff format --check .
+      - name: Mypy Type check
         run: |
-          uv run flake8 .
+          uvx mypy . --config-file pyproject.toml --show-traceback
       - name: Run tests
         run: |
-          uv run pytest -q
+          uvx pytest -q
