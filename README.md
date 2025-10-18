@@ -10,6 +10,18 @@ A lightweight, FastAPI-based translation service demonstrating a small, testable
 
 The easiest setup is using the [dev container extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers). This will install the dependencies for you automatically, and then you can use the `Python Debugger: FastAPI` launch configuration to execute the debugger
 
+### Docker — build and run (port 8080)
+
+Build the image:
+```bash
+docker build -t translator-api:latest .
+```
+
+Run the container exposing port 8080:
+```bash
+docker run --rm -p 8080:8080 translator-api:latest
+```
+
 ### Manual Setup
 
 Tested as functional on Python 3.11 and 3.12 on Debian GNU/Linux 11 (bullseye).
@@ -31,6 +43,44 @@ uv sync --dev
 > **Note:** Ensure you are in the project root directory and that `app/main.py` exists with a FastAPI `app` object.
 ```bash
    uv run uvicorn app.main:app --reload --port 8080
+```
+
+## Making requests to the endpoint
+
+Endpoint: POST /v1/translate/
+
+Request JSON shape:
+```json
+{
+  "text": "Text to translate",
+  "source_language_code": "en",
+  "target_language_code": "es"
+}
+```
+
+Example:
+
+- curl
+```bash
+curl -X 'POST' \
+  'http://127.0.0.1:8080/v1/translate/' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "text": "Hello world!",
+  "source_language_code": "en",
+  "target_language_code": "es"
+}'
+```
+
+Response:
+
+```json
+{
+  "original_text": "Hello world!",
+  "translated_text": "¡Hola mundo!",
+  "target_language_code": "es"
+}
 ```
 
 ## File structure

@@ -12,13 +12,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN python -m pip install --upgrade pip && pip install uv
 
 # Copy project metadata first (for dependency resolution/caching)
-COPY pyproject.toml pyproject.toml
+COPY pyproject.toml uv.lock ./
 
 # Install dependencies using uv. This will create a project-managed environment and install deps.
 RUN uv sync
 
 # Copy the rest of the app
-COPY . .
+COPY app app
 
 EXPOSE 8080
 
