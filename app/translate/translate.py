@@ -1,17 +1,18 @@
 from fastapi import APIRouter
+from .domain_types import TranslationRequest, TranslationResponse
 
 router = APIRouter()
 
 
-@router.post("/", tags=["translate"])
-async def translate_text(text: str, target_language: str):
+@router.post("/", response_model=TranslationResponse, tags=["translate"])
+async def translate_text(
+    translation_request: TranslationRequest,
+) -> TranslationResponse:
     """
     A simple translation endpoint that simulates text translation.
     """
-    # Simulated translation logic (for demonstration purposes)
-    translated_text = f"{text} (translated to {target_language})"
-    return {
-        "original_text": text,
-        "translated_text": translated_text,
-        "target_language": target_language,
-    }
+    return TranslationResponse(
+        original_text=translation_request.text,
+        translated_text=translation_request.text,
+        target_language_code=translation_request.target_language_code,
+    )
