@@ -38,6 +38,6 @@ jobs:
       - name: Mypy Type check
         run: |
           uv run mypy . --config-file pyproject.toml --show-traceback
-      # - name: Run tests
-      #   run: |
-      #     uv run pytest -q
+      - name: Run tests
+        run: |
+          uv run pytest -q
