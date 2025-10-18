@@ -3,9 +3,9 @@ requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fastapi-uv-boilerplate"
+name = "translator-api"
 version = "0.1.0"
-description = "Minimal FastAPI app using the uv CLI for dependency management."
+description = "A simple translation API built with FastAPI."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -20,6 +20,9 @@ dev = [
   "ruff>=0.14.1",
   "mypy>=1.18.2",
 ]
+
+[tool.uv]
+package = false
 
 [tool.mypy]
 python_version = 3.11
