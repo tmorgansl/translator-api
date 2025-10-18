@@ -13,6 +13,8 @@ dependencies = [
   "transformers>=4.57.1",
   "uvicorn[standard]>=0.18.0",
   "torch>=2.9.0",
+  "sentencepiece>=0.2.1",
+  "sacremoses>=0.1.1",
 ]
 
 [tool.uv.sources]
