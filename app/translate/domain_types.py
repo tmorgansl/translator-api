@@ -1,6 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 from enum import Enum
 from functools import cached_property
+from typing import Protocol
 
 
 class LanguageCode(str, Enum):
@@ -39,3 +40,12 @@ class TranslationResponse(BaseModel):
     original_text: str
     translated_text: str
     target_language_code: LanguageCode
+
+
+class Translator(Protocol):
+    """
+    A protocol that all translators must implement.
+    """
+
+    async def translate(self, request: TranslationRequest) -> TranslationResponse:
+        raise NotImplementedError()
